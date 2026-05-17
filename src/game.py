@@ -1,5 +1,22 @@
 import random
 
+from settings import DIFFICULTIES
+
+
+def choose_difficulty():
+    print("\nChoose difficulty:")
+    print("easy")
+    print("medium")
+    print("hard")
+
+    while True:
+        choice = input("Difficulty: ").lower()
+
+        if choice in DIFFICULTIES:
+            return DIFFICULTIES[choice]
+
+        print("Invalid difficulty.")
+
 def generate_number(low=1, high=100):
     return random.randint(low, high)
 
@@ -17,3 +34,4 @@ def is_valid_guess(value):
         return True
     except ValueError:
         return False
+    
